@@ -1,0 +1,25 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: linhkien
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5544/linhkien}
+    username: ${DB_USER:linhkien}
+    password: ${DB_PASSWORD:linhkien123}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # bảng do Flyway tạo, Hibernate chỉ kiểm tra cho khớp
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+app:
+  # Khoá này chỉ để chạy thử trên máy, khi đưa lên server phải đặt biến JWT_SECRET
+  jwt-secret: ${JWT_SECRET:doi-khoa-nay-khi-dua-len-server-that-0123456789}
+  jwt-hours: 24
+  cookie-secure: ${COOKIE_SECURE:false}
+  upload-dir: ${UPLOAD_DIR:uploads}
