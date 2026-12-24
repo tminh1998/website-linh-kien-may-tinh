@@ -99,3 +99,15 @@ test('Các trang quản trị đều trả dữ liệu', async () => {
   for (const path of ['/dashboard', '/products', '/orders?status=PENDING', '/orders?q=LKMAU', '/customers?q=khach'])
     assert.equal((await call('GET', '/admin' + path, { as: 'admin' })).status, 200, path)
 })
+test('Thông số giữ đúng thứ tự sau khi bán hàng và sau khi sửa', async () => {
+  const p = await product('G502')
+  const names = Object.keys(p.specs)
+  assert.deepEqual(names, ['Cảm biến', 'DPI tối đa', 'Số nút', 'Kết nối'])
+  const placed = await order('a', p)
+  assert.deepEqual(Object.keys((await product('G502')).specs), names)
+  await call('POST', `/orders/${placed.data.code}/cancel`, { as: 'a' })
+
+  const saved = await call('PUT', `/admin/products/${p.id}`, { as: 'admin', body: p })
+  assert.equal(saved.status, 200)
+  assert.deepEqual(Object.keys((await product('G502')).specs), names)
+})

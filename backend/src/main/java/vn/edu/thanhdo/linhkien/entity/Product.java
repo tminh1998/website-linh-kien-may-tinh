@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnTransformer;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -35,10 +33,10 @@ public class Product {
     @Column(columnDefinition = "text")
     private String description;
 
-    @JdbcTypeCode(SqlTypes.JSON)
+    @Convert(converter = SpecsConverter.class)
     @Column(columnDefinition = "json")
     @ColumnTransformer(write = "?::json")
-    private LinkedHashMap<String, String> specs = new LinkedHashMap<>();   // giữ đúng thứ tự lúc nhập
+    private LinkedHashMap<String, String> specs = new LinkedHashMap<>();
 
     private boolean active = true;
     private LocalDateTime createdAt = LocalDateTime.now();
