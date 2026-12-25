@@ -21,7 +21,15 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Link href="/" className="logo">Minh<span>PC</span></Link>
+        <Link href="/" className="logo">
+          {/* con chip, cùng hình với app/icon.svg */}
+          <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="var(--main)" />
+            <path d="M11 11h10v10H11z" fill="#fff" />
+            <path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4" stroke="#fff" strokeWidth="2" />
+          </svg>
+          Core Station
+        </Link>
         {!admin && (
           <form action="/san-pham" className="search" role="search">
             <input name="q" placeholder="Tìm CPU, RAM, ổ cứng..." aria-label="Tìm sản phẩm" />
@@ -34,7 +42,7 @@ export default function Header() {
           {me ? (
             <>
               <Link href="/don-hang">Đơn hàng</Link>
-              <Link href="/tai-khoan" className="icon-link"><UserRound size={18} />{me.fullName.split(" ").at(-1)}</Link>
+              <Link href="/tai-khoan" className="icon-link"><UserRound size={18} />{me.role === "ADMIN" ? me.fullName : me.fullName.split(" ").at(-1)}</Link>
               <button className="icon-link" onClick={logout} aria-label="Đăng xuất" title="Đăng xuất"><LogOut size={18} /></button>
             </>
           ) : (

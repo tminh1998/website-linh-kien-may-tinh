@@ -1,4 +1,4 @@
-# Nguồn ảnh của MinhPC
+# Nguồn ảnh của Core Station
 
 Toàn bộ ảnh lấy từ Wikimedia Commons, đã thu nhỏ để dùng trên web. Giấy phép của ảnh do tác giả quy định.
 

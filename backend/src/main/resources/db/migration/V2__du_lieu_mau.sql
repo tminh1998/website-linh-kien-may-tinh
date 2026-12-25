@@ -1,7 +1,7 @@
 -- Dữ liệu mẫu để chạy thử, giá chỉ mang tính minh hoạ.
 -- Mọi tài khoản dưới đây có mật khẩu 123456 (đã băm bằng BCrypt).
 INSERT INTO users (full_name, email, password_hash, phone, address, role, created_at) VALUES
-  ('Quản trị MinhPC', 'admin@minhpc.example', '$2a$10$qFblXEe/mdnBYV5ERoRD0e8fCrIPIiNQwjzK6uySc0GiDI.Puo.Am', '0900000001', 'Hoài Đức, Hà Nội', 'ADMIN', now() - interval '200 days'),
+  ('Quản trị viên', 'admin@corestation.example', '$2a$10$qFblXEe/mdnBYV5ERoRD0e8fCrIPIiNQwjzK6uySc0GiDI.Puo.Am', '0900000001', 'Hoài Đức, Hà Nội', 'ADMIN', now() - interval '200 days'),
   ('Trần Đức Anh', 'anh@khach.example', '$2a$10$qFblXEe/mdnBYV5ERoRD0e8fCrIPIiNQwjzK6uySc0GiDI.Puo.Am', '0900000002', 'Thanh Xuân, Hà Nội', 'CUSTOMER', now() - interval '60 days'),
   ('Hoàng Mai Linh', 'linh@khach.example', '$2a$10$qFblXEe/mdnBYV5ERoRD0e8fCrIPIiNQwjzK6uySc0GiDI.Puo.Am', '0900000003', 'Ngô Quyền, Hải Phòng', 'CUSTOMER', now() - interval '41 days'),
   ('Vũ Tiến Dũng', 'dung@khach.example', '$2a$10$qFblXEe/mdnBYV5ERoRD0e8fCrIPIiNQwjzK6uySc0GiDI.Puo.Am', '0900000004', 'Long Biên, Hà Nội', 'CUSTOMER', now() - interval '15 days');

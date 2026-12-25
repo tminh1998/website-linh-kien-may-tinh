@@ -1,4 +1,4 @@
-# MinhPC - Website bán thiết bị, linh kiện máy tính
+# Core Station - Website bán thiết bị, linh kiện máy tính
 
 Bài tập lớn môn Công nghệ web. Sinh viên: Trương Công Minh, lớp T02-25.
 
@@ -38,7 +38,7 @@ Nếu máy có nhiều bản Java, kiểm tra `mvn -v` phải hiện Java 21. Tr
 
 | Vai trò | Email |
 |---|---|
-| Quản trị viên | admin@minhpc.example |
+| Quản trị viên | admin@corestation.example |
 | Khách hàng | anh@khach.example, linh@khach.example, dung@khach.example |
 
 ## Kiểm thử

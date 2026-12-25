@@ -22,9 +22,8 @@ main { min-height: 65vh; }
 
 .header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .header-row { display: flex; align-items: center; gap: 28px; min-height: 68px; flex-wrap: wrap; }
-.logo { font-size: 23px; font-weight: 700; color: var(--ink); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .logo:hover { text-decoration: none; }
-.logo span { color: var(--main); }
 .search { flex: 1; display: flex; max-width: 460px; }
 .search input { border-radius: var(--radius) 0 0 var(--radius); }
 .search button { border: 0; background: var(--main); color: #fff; padding: 0 15px; border-radius: 0 var(--radius) var(--radius) 0; }

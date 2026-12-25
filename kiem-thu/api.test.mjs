@@ -22,11 +22,11 @@ const order = (as, p, quantity = 1) => call('POST', '/orders', { as, body: {
 
 before(async () => {
   for (const tag of ['a', 'b']) keep(tag, await call('POST', '/auth/register', { body: person(tag) }))
-  keep('admin', await call('POST', '/auth/login', { body: { email: 'admin@minhpc.example', password: '123456' } }))
+  keep('admin', await call('POST', '/auth/login', { body: { email: 'admin@corestation.example', password: '123456' } }))
 })
 
 test('Cookie đăng nhập có cờ HttpOnly và SameSite', async () => {
-  const res = await call('POST', '/auth/login', { body: { email: 'admin@minhpc.example', password: '123456' } })
+  const res = await call('POST', '/auth/login', { body: { email: 'admin@corestation.example', password: '123456' } })
   assert.match(res.setCookie, /HttpOnly/)
   assert.match(res.setCookie, /SameSite=Lax/)
 })
@@ -36,10 +36,10 @@ test('Đăng ký sai định dạng trả lỗi theo từng ô', async () => {
   assert.deepEqual(Object.keys(res.data.fields).sort(), ['email', 'fullName', 'password', 'phone'])
 })
 test('Email đã dùng thì không đăng ký lại được', async () => {
-  assert.equal((await call('POST', '/auth/register', { body: { ...person('c'), email: 'admin@minhpc.example' } })).status, 409)
+  assert.equal((await call('POST', '/auth/register', { body: { ...person('c'), email: 'admin@corestation.example' } })).status, 409)
 })
 test('Sai mật khẩu bị từ chối', async () => {
-  assert.equal((await call('POST', '/auth/login', { body: { email: 'admin@minhpc.example', password: 'saimatkhau' } })).status, 401)
+  assert.equal((await call('POST', '/auth/login', { body: { email: 'admin@corestation.example', password: 'saimatkhau' } })).status, 401)
 })
 test('Lọc nhiều hãng cùng khoảng giá', async () => {
   const { data } = await call('GET', '/products?brand=ASUS&brand=MSI&maxPrice=6000000&sort=price_asc&size=50')
